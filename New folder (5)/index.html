@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>For Her — A Little Love Website</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff0f6;
+  --card:#ffffff;
+  --accent:#ff6b81;
+  --muted:#6b6b6b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: 'Montserrat', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(255,107,129,0.08), transparent),
+              radial-gradient(1000px 500px at 90% 90%, rgba(255,195,200,0.06), transparent),
+              var(--bg);
+  color:#222;
+  -webkit-font-smoothing:antialiased;
+}
+.container{max-width:980px;margin:36px auto;padding:28px;}
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.98));
+  border-radius:18px;
+  padding:28px;
+  box-shadow: 0 10px 30px rgba(134,84,98,0.08);
+  position:relative;
+  overflow:hidden;
+}
+.header{
+  display:flex;gap:16px;align-items:center;
+}
+.logo{
+  width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#ffc0cb);display:flex;align-items:center;justify-content:center;color:white;font-size:36px;font-weight:700;box-shadow:0 6px 18px rgba(255,107,129,0.18);
+}
+.title{font-size:22px;font-weight:700}
+.subtitle{font-size:13px;color:var(--muted);margin-top:4px}
+.hero{
+  display:flex;gap:22px;align-items:center;margin-top:18px;flex-wrap:wrap;
+}
+.hero-left{flex:1;min-width:240px}
+.hero-right{width:240px;height:240px;border-radius:14px;background:linear-gradient(135deg,#ffeef2,#fff0f6);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.heart{
+  position:absolute;left:12px;top:12px;font-size:20px;opacity:0.9;
+}
+.hero-photo{
+  width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600;
+  padding:12px;text-align:center;
+}
+.cta{
+  margin-top:12px;
+  display:flex;gap:12px;flex-wrap:wrap;
+}
+.btn{
+  background:var(--accent);color:white;padding:10px 14px;border-radius:999px;border:0;font-weight:600;cursor:pointer;box-shadow:0 8px 20px rgba(255,107,129,0.12);
+}
+.btn-ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);color:#444}
+.section{margin-top:22px;padding-top:18px;border-top:1px dashed rgba(0,0,0,0.04)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:12px}
+.card-small{background:var(--card);border-radius:12px;padding:14px;min-height:110px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 18px rgba(60,30,30,0.02)}
+.h4{font-weight:700}
+.p-muted{color:var(--muted);font-size:14px}
+.gallery-img{height:140px;border-radius:10px;background:linear-gradient(135deg,#ffecec,#fff6f8);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600}
+.promise{font-size:15px}
+.footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px}
+
+/* floating hearts animation */
+.hearts {position:absolute;right:-40px;top:-40px;pointer-events:none}
+.hearts svg{width:20px;height:20px;opacity:0.9;animation:float 6s linear infinite}
+.hearts svg:nth-child(2){animation-duration:5s;transform-origin:center;opacity:0.7}
+.hearts svg:nth-child(3){animation-duration:7s;opacity:0.6}
+@keyframes float{
+  0%{transform:translateY(0) rotate(0) scale(0.8)}
+  50%{transform:translateY(-40px) rotate(15deg) scale(1)}
+  100%{transform:translateY(0) rotate(0) scale(0.8)}
+}
+
+/* small responsive tweaks */
+@media (max-width:560px){
+  .hero-right{width:180px;height:180px}
+  .container{padding:18px;margin:16px}
+}
+textarea{width:100%;min-height:84px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);padding:10px;font-family:inherit}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card" id="mainCard">
+    <div class="header">
+      <div class="logo" aria-hidden>❤</div>
+      <div>
+        <div class="title" id="siteTitle">For Her — Akshit's Little World</div>
+        <div class="subtitle">A tiny website I made just for you. Replace text & photos easily.</div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-left">
+        <h2 style="margin:8px 0 0 0">To the most beautiful —</h2>
+        <p class="p-muted" id="leadText">You make my days brighter, my coffee sweeter, and my life so much less boring. I love the way your hair falls, the way your laugh surprises me, and the way your eyes say a thousand words. — Always, Akshit.</p>
+
+        <div class="cta">
+          <button class="btn" onclick="togglePlay()">Play Surprise</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('editPanel').scrollIntoView({behavior:'smooth'})">Edit this page</button>
+        </div>
+
+        <div class="section">
+          <div class="h4">Why I love you</div>
+          <div class="grid">
+            <div class="card-small">
+              <div class="h4">Your Smile</div>
+              <div class="p-muted">That tiny upturn that melts my stubbornness away.</div>
+            </div>
+            <div class="card-small">
+              <div class="h4">Your Hair</div>
+              <div class="p-muted">Soft, beautiful, and I can't help but stare.</div>
+            </div>
+            <div class="card-small">
+              <div class="h4">Your Lips</div>
+              <div class="p-muted">They have a way of making promises without words.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="h4">Promises</div>
+          <p class="promise">I'll hold your hand in public, steal your fries, and hug you when the world gets loud. I'll sleep on your shoulder and promise to always try being better for you.</p>
+        </div>
+
+      </div>
+
+      <div class="hero-right">
+        <div class="heart">❤️</div>
+        <div class="hero-photo" id="mainPhoto">Click to replace photo</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="h4">Memories</div>
+      <div class="grid">
+        <div class="gallery-img" onclick="replaceImage(this)">Photo 1</div>
+        <div class="gallery-img" onclick="replaceImage(this)">Photo 2</div>
+        <div class="gallery-img" onclick="replaceImage(this)">Photo 3</div>
+        <div class="gallery-img" onclick="replaceImage(this)">Photo 4</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="h4">Write a love note</div>
+      <textarea id="loveNote" placeholder="Type a short love message...">You're the reason my playlists have more love songs.</textarea>
+      <div style="margin-top:8px;display:flex;gap:8px">
+        <button class="btn" onclick="saveNote()">Save & Show</button>
+        <button class="btn btn-ghost" onclick="copyLink()">Copy Page Link</button>
+      </div>
+    </div>
+
+    <div class="section footer">
+      <div id="footerText">Made with ❤️ — click 'Edit this page' to personalise images and text. Tip: replace the placeholder photos by clicking them.</div>
+    </div>
+
+    <div class="hearts" aria-hidden>
+      <!-- three small hearts -->
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s-7-4.35-9-6.35C-0.5 12.5 2 7 6 7c1.7 0 3 1 4 2 1-1 2.3-2 4-2 4 0 6.5 5.5 3 7.65-2 2-9 6.35-9 6.35z" fill="#ff6b81" /></svg>
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s-7-4.35-9-6.35C-0.5 12.5 2 7 6 7c1.7 0 3 1 4 2 1-1 2.3-2 4-2 4 0 6.5 5.5 3 7.65-2 2-9 6.35-9 6.35z" fill="#ff9bb2" /></svg>
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s-7-4.35-9-6.35C-0.5 12.5 2 7 6 7c1.7 0 3 1 4 2 1-1 2.3-2 4-2 4 0 6.5 5.5 3 7.65-2 2-9 6.35-9 6.35z" fill="#ffc0cb" /></svg>
+    </div>
+
+  </div>
+
+  <!-- edit panel -->
+  <div id="editPanel" class="card" style="margin-top:18px">
+    <div class="h4">Edit page content (live)</div>
+    <div style="margin-top:8px">
+      <label>Site title</label>
+      <input id="inputTitle" style="width:100%;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);margin-top:6px" value="For Her — Akshit's Little World"/>
+    </div>
+    <div style="margin-top:10px">
+      <label>Lead paragraph</label>
+      <textarea id="inputLead">You make my days brighter, my coffee sweeter, and my life so much less boring. I love the way your hair falls, the way your laugh surprises me, and the way your eyes say a thousand words. — Always, Akshit.</textarea>
+    </div>
+    <div style="margin-top:10px">
+      <label>Main photo — paste image URL</label>
+      <input id="inputPhotoUrl" placeholder="https://example.com/photo.jpg" style="width:100%;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);margin-top:6px"/>
+    </div>
+    <div style="margin-top:10px;display:flex;gap:8px">
+      <button class="btn" onclick="applyEdits()">Apply edits</button>
+      <button class="btn btn-ghost" onclick="resetDefaults()">Reset defaults</button>
+    </div>
+    <div style="margin-top:12px;color:var(--muted);font-size:13px">
+      Photo tips: Upload images to imgur, Google Photos (shared link), or your Google Drive and paste the public URL here. Or replace the HTML file's placeholder image later.
+    </div>
+  </div>
+
+</div>
+
+<script>
+function replaceImage(el){
+  const url = prompt("Paste image URL to replace this placeholder (or leave blank to cancel)");
+  if(url) {
+    el.style.backgroundImage = "url('"+url+"')";
+    el.style.backgroundSize = "cover";
+    el.style.backgroundPosition = "center";
+    el.textContent = "";
+  }
+}
+
+function applyEdits(){
+  const t = document.getElementById('inputTitle').value;
+  const l = document.getElementById('inputLead').value;
+  const p = document.getElementById('inputPhotoUrl').value;
+  document.getElementById('siteTitle').textContent = t;
+  document.getElementById('leadText').textContent = l;
+  const mainPhoto = document.getElementById('mainPhoto');
+  if(p){
+    mainPhoto.style.backgroundImage = "url('"+p+"')";
+    mainPhoto.style.backgroundSize = "cover";
+    mainPhoto.style.backgroundPosition = "center";
+    mainPhoto.textContent = "";
+  } else {
+    mainPhoto.style.backgroundImage = "";
+    mainPhoto.textContent = "Click to replace photo";
+  }
+  alert("Edits applied. Save the file and open it in a browser to keep them.");
+}
+
+function resetDefaults(){
+  document.getElementById('inputTitle').value = "For Her — Akshit's Little World";
+  document.getElementById('inputLead').value = "You make my days brighter, my coffee sweeter, and my life so much less boring. I love the way your hair falls, the way your laugh surprises me, and the way your eyes say a thousand words. — Always, Akshit.";
+  document.getElementById('inputPhotoUrl').value = "";
+  applyEdits();
+}
+
+function saveNote(){
+  const note = document.getElementById('loveNote').value;
+  document.getElementById('footerText').textContent = note + " — saved to this page (browser memory).";
+  localStorage.setItem('love_note', note);
+  alert("Love note saved locally in your browser.");
+}
+
+function copyLink(){
+  navigator.clipboard.writeText(window.location.href).then(()=>{alert("Page link copied. If you host this file, share the URL with her.");});
+}
+
+/* little surprise: small melody using WebAudio */
+let audioPlaying=false;
+function togglePlay(){
+  if(audioPlaying){ audioPlaying=false; alert("Stopped."); return; }
+  audioPlaying=true;
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const notes = [262,294,330,349,392,440,494,523]; // C D E F G A B C
+  let t=0;
+  function playNote(freq, dur){
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type='sine';
+    o.frequency.value = freq;
+    o.connect(g);
+    g.connect(ctx.destination);
+    g.gain.value = 0;
+    const now = ctx.currentTime;
+    g.gain.linearRampToValueAtTime(0.12, now+0.01);
+    g.gain.linearRampToValueAtTime(0, now+dur-0.02);
+    o.start(now);
+    o.stop(now+dur);
+  }
+  // simple arpeggio
+  [0,2,4,7,4,2,0].forEach((i,idx)=>{
+    setTimeout(()=>{ if(!audioPlaying) return; playNote(notes[i],0.4); }, idx*350);
+  });
+  setTimeout(()=>{ audioPlaying=false; }, 350*8);
+}
+
+// load saved note
+document.addEventListener('DOMContentLoaded',()=>{
+  const saved = localStorage.getItem('love_note');
+  if(saved) document.getElementById('loveNote').value = saved;
+});
+</script>
+</body>
+</html>
